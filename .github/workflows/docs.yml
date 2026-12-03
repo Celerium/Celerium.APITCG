@@ -1,0 +1,59 @@
+name: Documentation
+
+# Regenerates the GitHub pages documentation in /docs with the scripts in /build
+# Uses Microsoft.PowerShell.PlatyPS, which runs on any platform
+#
+# The documentation is always generated on Linux with PowerShell 7 so the generated files are identical
+# every time. The changes are committed to the branch the workflow ran on (a commit by the GITHUB_TOKEN
+# does not start other workflows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'Celerium.APITCG/**'
+      - 'build/Update-HelpContent.ps1'
+      - 'build/Invoke-HelpContent.ps1'
+      - 'docs/endpoints.csv'
+      - 'README.md'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+
+  docs:
+    name: Build the documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install the prerequisites
+        run: ./build/Install-Prerequisites.ps1
+
+      - name: Build the documentation
+        run: ./build/Invoke-HelpContent.ps1
+
+      - name: Commit the documentation changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          if (git status --porcelain docs) {
+            git commit -m 'docs: regenerate documentation [skip ci]'
+            # The branch can have moved while the documentation was built
+            git pull --rebase origin $env:GITHUB_REF_NAME
+            git push origin "HEAD:$env:GITHUB_REF_NAME"
+          }
+          else { Write-Output 'The documentation is up to date' }

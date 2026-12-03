@@ -1,0 +1,13 @@
+# Text files are stored with LF line endings so generated files are identical on Windows, Linux, & macOS
+* text=auto eol=lf
+
+# Windows scripts
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# Binary files
+*.png   binary
+*.ico   binary
+*.pdn   binary
+*.cab   binary
+*.zip   binary

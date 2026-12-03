@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project documentation
+    url: https://celerium.github.io/Celerium.APITCG/
+    about: Browse the project's guides and reference documentation
+  - name: APITCG API documentation
+    url: https://docs.apitcg.com
+    about: Browse the API documentation (endpoints, plans, and rate limits) of the APITCG service
+  - name: Website
+    url: https://celerium.org
+    about: Check my website

@@ -1,0 +1,3229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>Add-APITCGAPIKey</command:name>
+      <maml:description>
+        <maml:para>Sets the API key used to authenticate all API calls</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>APITCGAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-APITCGAPIKey cmdlet sets the API key which is sent in the x-api-key header of
+every API call made to the APITCG API
+
+The API key is stored in memory as a SecureString and is only decrypted when a request is sent
+
+An APITCG API key is created for free in the Developer Platform
+    https://apitcg.com/platform/api-key
+
+If neither ApiKey nor ApiKeySecureString is defined the cmdlet prompts you to enter the
+API key which is stored as a SecureString</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-APITCGAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ApiKey</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Add-APITCGAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ApiKeySecureString</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">securestring</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Security.SecureString</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ApiKey</maml:name>
+        <maml:description>
+          <maml:para>Defines your API key as plain text</maml:para>
+          <maml:para>The API key can also be passed in from the pipeline</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ApiKeySecureString</maml:name>
+        <maml:description>
+          <maml:para>Input a SecureString object containing the API key</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Security.SecureString</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Security.SecureString</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-APITCGAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Prompts to enter in the API key which will be stored as a SecureString</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-APITCGAPIKey -ApiKey '1234567890'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Converts the API key to a SecureString and stores it in a global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'1234567890' | Add-APITCGAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The API key is passed in from the pipeline</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 4 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-APITCGAPIKey -ApiKeySecureString (Read-Host -AsSecureString)
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Stores an existing SecureString object as the API key</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Add-APITCGAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Add-APITCGAPIKey.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Add-APITCGAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Add-APITCGBaseURI</command:name>
+      <maml:description>
+        <maml:para>Sets the base URI for the APITCG API connection</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>APITCGBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-APITCGBaseURI cmdlet sets the base URI which is used
+to construct the full URI for all API calls
+
+APITCG has a single production host (https://api.apitcg.com) which is used when no
+base URI is defined.
+A different base URI is only needed for a proxy or a mock server
+
+Only the scheme and host of the URL are kept, the API paths (/api/products, etc.) are
+part of each function</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-APITCGBaseURI</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BaseUri</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BaseUri</maml:name>
+        <maml:description>
+          <maml:para>Sets the base URI for the APITCG API connection</maml:para>
+          <maml:para>The URL must use https</maml:para>
+          <maml:para>Default value: https://api.apitcg.com</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-APITCGBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI will use https://api.apitcg.com</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-APITCGBaseURI -BaseUri 'https://apitcg.gateway.example.org'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI will use https://apitcg.gateway.example.org</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'https://apitcg.gateway.example.org' | Add-APITCGBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI is passed in from the pipeline and will use https://apitcg.gateway.example.org</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Add-APITCGBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Add-APITCGBaseURI.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Add-APITCGBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>ConvertTo-APITCGQueryString</command:name>
+      <maml:description>
+        <maml:para>Converts uri filter parameters into a query string</maml:para>
+      </maml:description>
+      <command:verb>ConvertTo</command:verb>
+      <command:noun>APITCGQueryString</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The ConvertTo-APITCGQueryString cmdlet converts &amp; formats a hashtable
+of parameters into a url encoded query string that is later appended to
+the resource uri of an API call
+
+This is an internal helper function that is used by Invoke-APITCGRequest
+
+Conversion rules:
+    - $null values are skipped
+    - Arrays are sent as comma separated lists
+    - Dates are converted to UTC and formatted as yyyy-MM-ddTHH:mm:ssZ
+    - Booleans are sent as lowercase true\false
+    - Hashtables &amp; objects are sent as compressed JSON</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>ConvertTo-APITCGQueryString</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>UriFilter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>MultiValueParameter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>MultiValueParameter</maml:name>
+        <maml:description>
+          <maml:para>Defines the names of the UriFilter keys that must be sent as repeated
+key\value pairs instead of a comma separated list</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>UriFilter</maml:name>
+        <maml:description>
+          <maml:para>Hashtable of query string parameters</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-APITCGQueryString -UriFilter @{ limit = 10; ids = 1,2,3 }
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 'ids=1,2,3&amp;limit=10'</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-APITCGQueryString -UriFilter @{ states = 'active','expired' } -MultiValueParameter 'states'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 'states=active&amp;states=expired'</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/ConvertTo-APITCGQueryString.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/ConvertTo-APITCGQueryString.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/ConvertTo-APITCGQueryString.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>ConvertTo-APITCGRateLimit</command:name>
+      <maml:description>
+        <maml:para>Converts the rate limit headers of a response into a rate limit object</maml:para>
+      </maml:description>
+      <command:verb>ConvertTo</command:verb>
+      <command:noun>APITCGRateLimit</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The ConvertTo-APITCGRateLimit cmdlet reads the RateLimit &amp; RateLimit-Policy headers that
+the APITCG API returns with every response &amp; converts them into an object
+
+Each IP address can make 300 requests per minute
+
+    RateLimit-Policy: 300;w=60
+    RateLimit: limit=300, remaining=292, reset=28
+
+$null is returned when the response does not have a RateLimit header
+
+This is an internal helper function that is used by Invoke-APITCGRequest &amp; Test-APITCGAPIKey</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>ConvertTo-APITCGRateLimit</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Headers</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Object</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Object</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Headers</maml:name>
+        <maml:description>
+          <maml:para>The headers object of a web response, both Windows PowerShell &amp; PowerShell 7+ shapes are supported</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Object</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Object</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-APITCGRateLimit -Headers $WebResponse.Headers
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns an object with the Limit, Remaining, ResetSeconds, Policy, ResetAt, &amp; RetrievedAt properties</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/ConvertTo-APITCGRateLimit.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/ConvertTo-APITCGRateLimit.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/ConvertTo-APITCGRateLimit.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Export-APITCGModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Exports the APITCG BaseURI, API key, &amp; JSON configuration information to file</maml:para>
+      </maml:description>
+      <command:verb>Export</command:verb>
+      <command:noun>APITCGModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Export-APITCGModuleSettings cmdlet exports the APITCG BaseURI, API key, &amp; JSON configuration information to file
+
+Making use of PowerShell's System.Security.SecureString type, exporting module settings encrypts your API key in a format
+that can only be unencrypted with the your Windows account as this encryption is tied to your user principal
+This means that you cannot copy your configuration file to another computer or user account and expect it to work
+
+On Linux &amp; macOS the SecureString is NOT encrypted, it is recommended to use the APITCG_BASE_URI &amp;
+APITCG_API_KEY environment variables or a secret store instead</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Export-APITCGModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="APITCGConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>APITCGConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="APITCGConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>APITCGConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="APITCGConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>APITCGConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the APITCG configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="APITCGConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>APITCGConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the APITCG configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.APITCG</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-APITCGModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the BaseURI, API key, and JSON depth are set then exports their values
+to the current user's APITCG configuration file located at:
+    $env:USERPROFILE\Celerium.APITCG\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-APITCGModuleSettings -APITCGConfigPath C:\Celerium.APITCG -APITCGConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the BaseURI, API key, and JSON depth are set then exports their values
+to the current user's APITCG configuration file located at:
+    C:\Celerium.APITCG\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Export-APITCGModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Export-APITCGModuleSettings.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Export-APITCGModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGAPIKey</command:name>
+      <maml:description>
+        <maml:para>Gets the APITCG API key</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-APITCGAPIKey cmdlet gets the APITCG API key from the global variable
+
+By default the API key is returned as a SecureString</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AsPlainText</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AsPlainText</maml:name>
+        <maml:description>
+          <maml:para>Decrypt and return the API key as plain text</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the API key and returns it as a SecureString</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGAPIKey -AsPlainText
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the API key and returns it as plain text</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGAPIKey.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGBaseURI</command:name>
+      <maml:description>
+        <maml:para>Shows the APITCG base URI</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-APITCGBaseURI cmdlet shows the APITCG base URI from
+the global variable</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGBaseURI</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Shows the APITCG base URI value defined in the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGBaseURI.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGHealth</command:name>
+      <maml:description>
+        <maml:para>Health check</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGHealth</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-APITCGHealth cmdlet invokes the GET method of the / endpoint (Health check)
+
+Checks that the API is up and returns version information.
+
+The health check does not need an API key</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGHealth</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full API response (success, data, total, &amp; fallback) instead of only the data</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGHealth
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the / endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Health/Get-APITCGHealth.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Health/Get-APITCGHealth.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Health/Get-APITCGHealth.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGHistoryPrice</command:name>
+      <maml:description>
+        <maml:para>Price history of a product</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGHistoryPrice</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-APITCGHistoryPrice cmdlet invokes the GET method of the /api/history-prices/{productId} endpoint (Price history of a product)
+
+Returns the daily price history of a product, newest first: one record per day, with that day's TCGplayer prices and the printing they belong to.
+An unknown product returns an empty array.
+
+    GET /api/history-prices/9804?from=2026-10-01&amp;limit=30
+
+The price history is returned newest first, one record per day.
+-From &amp; -To are dates, the time of the date is ignored &amp; the dates are sent in the format yyyy-MM-dd.
+Products can be piped in from Get-APITCGProduct</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGHistoryPrice</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="Id, _id" required="true" variableLength="false" globbing="false">
+          <maml:name>ProductId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int64</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>From</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.DateTime</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>To</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.DateTime</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Limit</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>From</maml:name>
+        <maml:description>
+          <maml:para>Only records from this day on (ISO 8601, e.g.
+'2026-10-01').</maml:para>
+          <maml:para>Only the date is used, the time is ignored.
+The date is sent in the format yyyy-MM-dd</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.DateTime</command:parameterValue>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Limit</maml:name>
+        <maml:description>
+          <maml:para>Maximum number of records (default '100').</maml:para>
+          <maml:para>Default value: 100</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="0" aliases="Id, _id" required="true" variableLength="false" globbing="false">
+        <maml:name>ProductId</maml:name>
+        <maml:description>
+          <maml:para>Numeric product ID.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int64</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int64</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full API response (success, data, total, &amp; fallback) instead of only the data</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>To</maml:name>
+        <maml:description>
+          <maml:para>Only records up to this day (ISO 8601).</maml:para>
+          <maml:para>Only the date is used, the time is ignored.
+The date is sent in the format yyyy-MM-dd</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.DateTime</command:parameterValue>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int64</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/history-prices/{productId}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGHistoryPrice -ProductId 9804
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /api/history-prices/{productId} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGHistoryPrice -ProductId 9804 -From (Get-Date).AddDays(-30)
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the price history of the last 30 days of the product</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/HistoryPrice/Get-APITCGHistoryPrice.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/HistoryPrice/Get-APITCGHistoryPrice.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/HistoryPrice/Get-APITCGHistoryPrice.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Gets the saved APITCG configuration settings</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-APITCGModuleSettings cmdlet gets the saved APITCG configuration settings
+from the local system
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.APITCG</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="APITCGConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>APITCGConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="APITCGConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>APITCGConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>OpenConfigFile</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="APITCGConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>APITCGConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the APITCG configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="APITCGConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>APITCGConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the APITCG configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.APITCG</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="OpenConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>OpenConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Opens the APITCG configuration file</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the contents of the configuration file that was created with the
+Export-APITCGModuleSettings</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the APITCG configuration file is:
+    $env:USERPROFILE\Celerium.APITCG\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGModuleSettings -APITCGConfigPath C:\Celerium.APITCG -APITCGConfigFile MyConfig.psd1 -OpenConfigFile
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Opens the configuration file from the defined location in the default editor</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the APITCG configuration file in this example is:
+    C:\Celerium.APITCG\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGModuleSettings.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGProduct</command:name>
+      <maml:description>
+        <maml:para>List products (cards, sealed, accessories) / Get a product by ID</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGProduct</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Parameter set [ Index ] - The Get-APITCGProduct cmdlet invokes the GET method of the /api/products endpoint (List products (cards, sealed, accessories))
+
+Returns products with combinable filters.
+'name' matches any part of the name; if nothing matches, a fuzzy fallback search kicks in and the response includes 'fallback: true'.
+
+The 'tcg' and 'set' references always come back as full documents - you do not need 'populate' for them.
+
+Examples
+
+- Search cards by name:
+
+    GET /api/products?tcg=one-piece&amp;name=luffy
+
+- Search Pokemon cards by their name in another language ('alias'):
+
+    GET /api/products?tcg=pokemon&amp;name=bramaluna
+
+- Search by card code:
+
+    GET /api/products?code=OP03-070
+
+- Naruto Card Game cards already on the market (not the previews):
+
+    GET /api/products?tcg=naruto-card-game&amp;narutoStatus=released
+
+- Cards of a TCG with pagination and sorting:
+
+    GET /api/products?tcg=pokemon&amp;type=card&amp;name=charizard&amp;limit=50&amp;page=2
+
+- Sealed products of a TCG (their description travels in 'attributes.Description'):
+
+    GET /api/products?tcg=riftbound&amp;type=sealed
+
+- The illustrator of a card is in 'attributes.Artist', when the game publishes it:
+
+    GET /api/products?tcg=lorcana&amp;type=card&amp;name=elsa
+
+- Full catalog sync with the cursor (send the last '_id' as 'afterId'):
+
+    GET /api/products?tcg=pokemon&amp;sortBy=_id&amp;sortOrder=asc&amp;limit=100&amp;afterId=0
+
+See Product attributes for what 'attributes' carries and Prices for 'markets'.
+
+Parameter set [ ById ] - The Get-APITCGProduct cmdlet invokes the GET method of the /api/products/{id} endpoint (Get a product by ID)
+
+Returns a product by its numeric (auto-incremental) '_id'.
+
+Use -AllResults to request every page of the results.
+Large result sets are paged with a cursor (sorted by _id, using the afterId parameter) which is the recommended way to copy a large part of the catalog.
+Use -UpdatedSince to only get the products that changed since your last sync.
+The items can be piped to Get-APITCGHistoryPrice</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGProduct</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Type</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Tcg</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Set</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Serie</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Name</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Code</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>UpdatedSince</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.DateTime</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AfterId</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int64</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>NarutoStatus</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>IncludeSuperseded</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Populate</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Limit</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Page</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>SortBy</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>SortOrder</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AllResults</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGProduct</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="_id" required="true" variableLength="false" globbing="false">
+          <maml:name>Id</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">long</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int64</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Populate</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AfterId</maml:name>
+        <maml:description>
+          <maml:para>Cursor for full syncs: only products whose '_id' is greater than this value.
+Use it with 'sortBy=_id&amp;sortOrder=asc' and send the last '_id' you received.
+In cursor mode 'total' comes back as 'null'.
+See Syncing the whole catalog.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int64</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int64</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AllResults</maml:name>
+        <maml:description>
+          <maml:para>Returns all items from the endpoint by requesting every page of the results</maml:para>
+          <maml:para>The results are paged with a cursor (sorted by _id, using the afterId parameter), which is the recommended way to copy a large part of the catalog
+-SortBy &amp; -SortOrder can not be used with a different value than _id &amp; asc.
+The first request starts at -AfterId (default 0), or at -Page when it is used</maml:para>
+          <maml:para>Each request counts against the monthly request quota of the API key, up to 100 items are returned per request</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Code</maml:name>
+        <maml:description>
+          <maml:para>Exact card code, case-sensitive (e.g.
+'OP03-070').</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="0" aliases="_id" required="true" variableLength="false" globbing="false">
+        <maml:name>Id</maml:name>
+        <maml:description>
+          <maml:para>Numeric product ID.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int64</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int64</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>IncludeSuperseded</maml:name>
+        <maml:description>
+          <maml:para>(Naruto Card Game) Also list the previews already replaced by their market product ('catalogSupersededBy'), which are left out by default.
+Accepts 'true' or 'false'.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Limit</maml:name>
+        <maml:description>
+          <maml:para>Maximum number of results to return (1-100).</maml:para>
+          <maml:para>Default value: 25</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>Search by name.
+It matches text ignoring case and uses a fuzzy fallback when there are no matches.
+For Pokemon, Magic, Yu-Gi-Oh! and searches across all games, it also searches alias, ignores accents and accepts words in any order.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>NarutoStatus</maml:name>
+        <maml:description>
+          <maml:para>(Naruto Card Game) Only the cards in this state: 'released' (on the market), 'demo', 'artwork-preview' or 'announced'.
+Any other value returns '400'.
+See Naruto Card Game.</maml:para>
+          <maml:para>Allowed values:
+'released', 'demo', 'artwork-preview', 'announced'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Page</maml:name>
+        <maml:description>
+          <maml:para>Results page to show.</maml:para>
+          <maml:para>Default value: 1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Populate</maml:name>
+        <maml:description>
+          <maml:para>Comma-separated references to include as full documents.
+Allowed values: 'tcg', 'set', 'serie'.
+'tcg' and 'set' already come populated by default, so in practice you only need this for 'serie'.</maml:para>
+          <maml:para>Allowed values:
+'tcg', 'set', 'serie'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full API response (success, data, total, &amp; fallback) instead of only the data</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Serie</maml:name>
+        <maml:description>
+          <maml:para>Filter by series (series ID).
+Series are not in use in the current catalog.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Set</maml:name>
+        <maml:description>
+          <maml:para>Filter by set: the set '_id' (e.g.
+'one-piece-pillars-of-strength'), as returned by '/api/{tcg}/sets'.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>SortBy</maml:name>
+        <maml:description>
+          <maml:para>Field to sort the results by.</maml:para>
+          <maml:para>Default value: name</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>SortOrder</maml:name>
+        <maml:description>
+          <maml:para>Sort direction.</maml:para>
+          <maml:para>Default value: asc</maml:para>
+          <maml:para>Allowed values:
+'asc', 'desc'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Tcg</maml:name>
+        <maml:description>
+          <maml:para>Filter by TCG (slug - see the list of available TCGs).</maml:para>
+          <maml:para>Any value is accepted so that new values keep working, tab completion suggests the known values:
+'cardfight-vanguard', 'cyberpunk', 'digimon', 'dragon-ball-super-fusion-world', 'dragon-ball-super-masters', 'final-fantasy-tcg', 'flesh-and-blood', 'gundam', 'hololive', 'lorcana', 'magic', 'mitos-y-leyendas', 'my-little-pony-tcg', 'naruto-card-game', 'one-piece', 'palworld', 'pokemon', 'riftbound', 'star-wars-unlimited', 'union-arena', 'yugioh'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Type</maml:name>
+        <maml:description>
+          <maml:para>Filter by product type.
+The catalog currently holds 'card' and 'sealed' products.</maml:para>
+          <maml:para>Allowed values:
+'card', 'sealed', 'accessory', 'other'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>UpdatedSince</maml:name>
+        <maml:description>
+          <maml:para>Only products updated since this date (ISO 8601).
+Combine it with 'afterId' to sync only what changed.</maml:para>
+          <maml:para>The date is converted to UTC &amp; sent in the format yyyy-MM-ddTHH:mm:ssZ</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.DateTime</command:parameterValue>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Int64</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/products
+Endpoint : GET /api/products/{id}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /api/products endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct -Tcg 'one-piece' -Type 'card' -Page 2 -Limit 10
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the second page of 10 items from the /api/products endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct -Tcg 'one-piece' -Type 'card' -AllResults
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns every item from the /api/products endpoint by requesting every page of the results with a cursor</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 4 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct -Id 9804
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /api/products/{id} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 5 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct -Tcg 'one-piece' -Name 'luffy'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Searches the One Piece products for a name that contains luffy</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 6 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct -Code 'OP03-070'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Searches the products of every trading card game for the exact card code</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 7 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct -Tcg 'naruto-card-game' -NarutoStatus 'released'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the Naruto Card Game cards that are on the market (not the previews)</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 8 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct -UpdatedSince (Get-Date).AddDays(-7) -AllResults
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns every product that changed in the last 7 days, paged with a cursor</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 9 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGProduct -Tcg 'pokemon' -Name 'charizard' | Get-APITCGHistoryPrice -Limit 30
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the last 30 price records of every Charizard product</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Product/Get-APITCGProduct.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Product/Get-APITCGProduct.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Product/Get-APITCGProduct.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGRateLimit</command:name>
+      <maml:description>
+        <maml:para>Gets the last rate limit observed by the module</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGRateLimit</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-APITCGRateLimit cmdlet returns the rate limit information that the APITCG API sent
+with the last response.
+No API request is made
+
+Each IP address can make 300 requests per minute.
+Separately from that limit each API key has
+a monthly request quota (Free plan = 1,000 requests per month) which is not part of the headers
+
+The returned object has the following properties:
+    Limit           The requests allowed per window
+    Remaining       The requests left in the current window
+    ResetSeconds    The seconds until the window resets when the response was received
+    Policy          The RateLimit-Policy header (300;w=60)
+    ResetAt         When the window resets (UTC)
+    RetrievedAt     When the response was received (UTC)</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGRateLimit</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Management.Automation.PSObject</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGRateLimit
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the rate limit information of the last API response</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGRateLimit.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGRateLimit.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGRateLimit.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGResponseHeader</command:name>
+      <maml:description>
+        <maml:para>Gets the value of a header from the headers of a web response</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGResponseHeader</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-APITCGResponseHeader cmdlet reads one header from the headers of a web response
+and always returns the value as a single string (or $null when the header does not exist)
+
+Windows PowerShell &amp; PowerShell 7+ expose the response headers differently, both for
+successful responses &amp; for the responses of failed requests:
+
+    Windows PowerShell success  Dictionary[string,string]
+    Windows PowerShell error    WebHeaderCollection (System.Net.HttpWebResponse)
+    PowerShell 7+ success       Dictionary[string,string[]]
+    PowerShell 7+ error         HttpResponseHeaders (System.Net.Http.HttpResponseMessage)
+
+Multiple values are joined with a comma &amp; a space
+
+This is an internal helper function that is used by Invoke-APITCGRequest &amp; Test-APITCGAPIKey</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGResponseHeader</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Headers</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Object</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Object</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Name</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Headers</maml:name>
+        <maml:description>
+          <maml:para>The headers object of a web response</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Object</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Object</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Name</maml:name>
+        <maml:description>
+          <maml:para>The name of the header, the name is not case sensitive</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGResponseHeader -Headers $WebResponse.Headers -Name 'RateLimit'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 'limit=300, remaining=292, reset=28'</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGResponseHeader.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGResponseHeader.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGResponseHeader.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGSet</command:name>
+      <maml:description>
+        <maml:para>List the sets of a TCG / Get a set by ID within a TCG</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGSet</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Parameter set [ Index ] - The Get-APITCGSet cmdlet invokes the GET method of the /api/{tcg}/sets endpoint (List the sets of a TCG)
+
+Returns all sets/expansions of the given TCG.
+
+Parameter set [ ById ] - The Get-APITCGSet cmdlet invokes the GET method of the /api/{tcg}/sets/{id} endpoint (Get a set by ID within a TCG)
+
+Returns a set by its '_id' within the given TCG.
+
+The list of sets is not paged</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGSet</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Tcg</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>SortBy</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>SortOrder</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Populate</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGSet</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Tcg</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="_id" required="true" variableLength="false" globbing="false">
+          <maml:name>Id</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Populate</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="1" aliases="_id" required="true" variableLength="false" globbing="false">
+        <maml:name>Id</maml:name>
+        <maml:description>
+          <maml:para>Set ID (composed slug).</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Populate</maml:name>
+        <maml:description>
+          <maml:para>If set to 'tcg', includes the full TCG document instead of just its ID.</maml:para>
+          <maml:para>Allowed values:
+'tcg'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full API response (success, data, total, &amp; fallback) instead of only the data</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>SortBy</maml:name>
+        <maml:description>
+          <maml:para>Field to sort the results by.</maml:para>
+          <maml:para>Default value: name</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>SortOrder</maml:name>
+        <maml:description>
+          <maml:para>Sort direction.</maml:para>
+          <maml:para>Default value: asc</maml:para>
+          <maml:para>Allowed values:
+'asc', 'desc'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Tcg</maml:name>
+        <maml:description>
+          <maml:para>TCG slug (see the list of available TCGs in the introduction).</maml:para>
+          <maml:para>Any value is accepted so that new values keep working, tab completion suggests the known values:
+'cardfight-vanguard', 'cyberpunk', 'digimon', 'dragon-ball-super-fusion-world', 'dragon-ball-super-masters', 'final-fantasy-tcg', 'flesh-and-blood', 'gundam', 'hololive', 'lorcana', 'magic', 'mitos-y-leyendas', 'my-little-pony-tcg', 'naruto-card-game', 'one-piece', 'palworld', 'pokemon', 'riftbound', 'star-wars-unlimited', 'union-arena', 'yugioh'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/{tcg}/sets
+Endpoint : GET /api/{tcg}/sets/{id}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGSet -Tcg 'one-piece'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /api/{tcg}/sets endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGSet -Tcg 'one-piece' -Id 'one-piece-pillars-of-strength'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /api/{tcg}/sets/{id} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Set/Get-APITCGSet.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Set/Get-APITCGSet.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Set/Get-APITCGSet.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGTcg</command:name>
+      <maml:description>
+        <maml:para>List all TCGs / Get a TCG by ID</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGTcg</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Parameter set [ Index ] - The Get-APITCGTcg cmdlet invokes the GET method of the /api/tcgs endpoint (List all TCGs)
+
+Returns the list of registered trading card games.
+Each TCG's '_id' is its slug, used across the other routes.
+
+Parameter set [ ById ] - The Get-APITCGTcg cmdlet invokes the GET method of the /api/tcgs/{id} endpoint (Get a TCG by ID)
+
+Returns a TCG by its '_id' (slug).
+
+The list of trading card games is not paged</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGTcg</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Limit</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">int</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Int32</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>SortBy</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>SortOrder</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGTcg</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="_id" required="true" variableLength="false" globbing="false">
+          <maml:name>Id</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByPropertyName)" position="0" aliases="_id" required="true" variableLength="false" globbing="false">
+        <maml:name>Id</maml:name>
+        <maml:description>
+          <maml:para>TCG slug.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Limit</maml:name>
+        <maml:description>
+          <maml:para>Maximum number of results to return (1-100).</maml:para>
+          <maml:para>Default value: 25</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Int32</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Int32</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full API response (success, data, total, &amp; fallback) instead of only the data</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>SortBy</maml:name>
+        <maml:description>
+          <maml:para>Field to sort the results by.</maml:para>
+          <maml:para>Default value: name</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>SortOrder</maml:name>
+        <maml:description>
+          <maml:para>Sort direction.</maml:para>
+          <maml:para>Default value: asc</maml:para>
+          <maml:para>Allowed values:
+'asc', 'desc'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>Endpoint : GET /api/tcgs
+Endpoint : GET /api/tcgs/{id}</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGTcg
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /api/tcgs endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGTcg -Id 'one-piece'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the result of the /api/tcgs/{id} endpoint</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/TCG/Get-APITCGTcg.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/TCG/Get-APITCGTcg.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/TCG/Get-APITCGTcg.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-APITCGUriParameter</command:name>
+      <maml:description>
+        <maml:para>Gets the query string parameters from a public function</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>APITCGUriParameter</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-APITCGUriParameter cmdlet filters the bound parameters of a public
+function down to only the ones that are sent as query string parameters
+
+PowerShell common parameters, module parameters (AllResults, Raw, &amp; OutFile), and any
+parameter used elsewhere in the request (path, header, &amp; body parameters) are removed
+
+This is an internal helper function that is used by all public functions</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-APITCGUriParameter</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>BoundParameter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Exclude</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>NameMap</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>BoundParameter</maml:name>
+        <maml:description>
+          <maml:para>The $PSBoundParameters hashtable of the calling function</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Exclude</maml:name>
+        <maml:description>
+          <maml:para>Names of parameters that are not query string parameters</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>NameMap</maml:name>
+        <maml:description>
+          <maml:para>Hashtable that maps a PowerShell parameter name to the API parameter name</maml:para>
+          <maml:para>Parameters without a mapping are sent using their PascalCase name with the first letter lowercased (Filter = filter)</maml:para>
+          <maml:para>Switch parameters are converted to booleans</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-APITCGUriParameter -BoundParameter $PSBoundParameters -Exclude 'DeviceUid'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns a hashtable of all bound parameters except common parameters &amp; DeviceUid</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGUriParameter.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGUriParameter.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Get-APITCGUriParameter.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Import-APITCGModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Imports the APITCG BaseURI, API key, &amp; JSON configuration information to the current session</maml:para>
+      </maml:description>
+      <command:verb>Import</command:verb>
+      <command:noun>APITCGModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Import-APITCGModuleSettings cmdlet imports the APITCG BaseURI, API key, &amp; JSON configuration
+information stored in the APITCG configuration file to the users current session
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.APITCG
+
+The settings are applied in the following order, later values replace earlier values:
+    1.
+Defaults (the base URI https://api.apitcg.com, user agent, &amp; JSON depth)
+    2.
+The configuration file
+    3.
+The APITCG_BASE_URI &amp; APITCG_API_KEY environment variables
+
+No API request is made when the settings are imported</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Import-APITCGModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="APITCGConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>APITCGConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="APITCGConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>APITCGConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="APITCGConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>APITCGConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the APITCG configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="APITCGConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>APITCGConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the APITCG configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.APITCG</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-APITCGModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the configuration file created with the Export-APITCGModuleSettings cmdlet exists
+then imports the stored data into the current users session</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the APITCG configuration file is:
+    $env:USERPROFILE\Celerium.APITCG\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-APITCGModuleSettings -APITCGConfigPath C:\Celerium.APITCG -APITCGConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the configuration file created with the Export-APITCGModuleSettings cmdlet exists
+then imports the stored data into the current users session</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the APITCG configuration file in this example is:
+    C:\Celerium.APITCG\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Import-APITCGModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Import-APITCGModuleSettings.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Import-APITCGModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Invoke-APITCGRequest</command:name>
+      <maml:description>
+        <maml:para>Makes an API request to the APITCG API</maml:para>
+      </maml:description>
+      <command:verb>Invoke</command:verb>
+      <command:noun>APITCGRequest</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Invoke-APITCGRequest cmdlet invokes an API request to the APITCG API
+
+This is an internal function that is used by all public functions
+
+Every request is authenticated with the API key (Add-APITCGAPIKey) which is sent in the
+x-api-key header.
+The API key is stored as a SecureString &amp; is only decrypted when the request
+is sent.
+The API key is never written to the Invoke_APITCGRequest_Parameters debug variable
+
+APITCG wraps its lists in { success, data, total, fallback }.
+By default only the data of a
+response is returned.
+Use -Raw to return the full response.
+Responses that are not wrapped,
+such as the health check &amp; the price history (a plain array), are returned as is
+
+Rate limit headers (RateLimit &amp; RateLimit-Policy) of every response, successful or not, are saved in
+the $APITCGModuleRateLimit variable (see Get-APITCGRateLimit)
+
+Failed requests are handled as follows:
+    401         The API key is missing or invalid
+    404         The resource was not found
+    400         The message of the API is returned
+    429         A monthly quota error (Request limit reached for this month) is never retried
+                Any other 429 error waits for the Retry-After header and tries again
+    502-504     GET requests are retried with an exponential backoff (up to 3 attempts), as are network errors
+
+Requests that are not GET requests are write requests.
+Write requests are never retried and
+support -WhatIf</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Invoke-APITCGRequest</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Method</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ResourceURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>UriFilter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>MultiValueParameter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Headers</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Data</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">Object</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Object</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AllResults</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>CursorPaging</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Raw</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AllResults</maml:name>
+        <maml:description>
+          <maml:para>Returns all items from an endpoint by requesting every page of the results</maml:para>
+          <maml:para>Ignored for write requests</maml:para>
+          <maml:para>By default the page &amp; limit parameters are used (page mode).
+The first page is the page of the UriFilter
+(default 1), the limit is the limit of the UriFilter (default 100) &amp; paging stops when a page is empty,
+is not full, or when the total number of items was collected</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>CursorPaging</maml:name>
+        <maml:description>
+          <maml:para>Uses cursor paging for -AllResults instead of page numbers</maml:para>
+          <maml:para>The results are sorted by _id (sortBy=_id &amp; sortOrder=asc), the first request uses the afterId of the UriFilter
+(default 0) &amp; each next request uses the _id of the last item as afterId.
+Paging stops when a page is empty or
+is not full.
+A different sortBy or sortOrder in the UriFilter is not allowed</maml:para>
+          <maml:para>Cursor paging is the recommended way to copy a large part of a catalog.
+It is ignored when the UriFilter has a
+page parameter</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="5" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Data</maml:name>
+        <maml:description>
+          <maml:para>Optional object to send as the JSON request body</maml:para>
+          <maml:para>A string is sent as is and must already be JSON, any other object is converted to JSON</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Object</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Object</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="4" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Headers</maml:name>
+        <maml:description>
+          <maml:para>Hashtable of additional request headers</maml:para>
+          <maml:para>The x-api-key header cannot be overwritten</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Method</maml:name>
+        <maml:description>
+          <maml:para>Defines the type of API method to use</maml:para>
+          <maml:para>Allowed values:
+'GET', 'POST', 'PUT', 'PATCH', 'DELETE'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>MultiValueParameter</maml:name>
+        <maml:description>
+          <maml:para>Defines the names of the UriFilter keys that must be sent as repeated
+key\value pairs instead of a comma separated list</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Raw</maml:name>
+        <maml:description>
+          <maml:para>Returns the full API response (success, data, total, &amp; fallback) instead of only the data</maml:para>
+          <maml:para>With -AllResults a response is returned with all of the items in the data property &amp; the total number of items</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ResourceURI</maml:name>
+        <maml:description>
+          <maml:para>Defines the resource uri (url) path to use when creating the API call, such as /api/products</maml:para>
+          <maml:para>The path is appended to the base URI defined by Add-APITCGBaseURI</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>UriFilter</maml:name>
+        <maml:description>
+          <maml:para>Hashtable of query string parameters to append to the resource uri</maml:para>
+          <maml:para>Arrays are sent as comma separated lists, dates are converted to UTC,
+and booleans are sent as lowercase true\false values</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-APITCGRequest -Method GET -ResourceURI '/api/tcgs' -UriFilter @{ limit = 10 }
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Invoke a rest method against the defined resource using the provided query parameters</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-APITCGRequest -ResourceURI '/api/products' -UriFilter @{ tcg = 'one-piece' } -AllResults -CursorPaging
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns every One Piece product by requesting every page of the results with a cursor</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-APITCGRequest -Method POST -ResourceURI '/api/products' -Data @{ name = 'Example' } -WhatIf
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Shows the write request without sending it</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Invoke-APITCGRequest.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Invoke-APITCGRequest.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Invoke-APITCGRequest.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-APITCGAPIKey</command:name>
+      <maml:description>
+        <maml:para>Removes the API key from the global variables</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>APITCGAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-APITCGAPIKey cmdlet removes the API key from the global variables</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-APITCGAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-APITCGAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the API key from the global variables</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGAPIKey.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-APITCGBaseURI</command:name>
+      <maml:description>
+        <maml:para>Removes the APITCG base URI global variable</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>APITCGBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-APITCGBaseURI cmdlet removes the APITCG base URI
+from the global variables</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-APITCGBaseURI</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-APITCGBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the APITCG base URI value from the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGBaseURI.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-APITCGModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Removes the stored APITCG configuration folder</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>APITCGModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-APITCGModuleSettings cmdlet removes the APITCG folder and its files
+This cmdlet also has the option to remove sensitive APITCG variables as well
+
+By default configuration files are stored in the following location and will be removed:
+    $env:USERPROFILE\Celerium.APITCG</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-APITCGModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="APITCGConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>APITCGConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AndVariables</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AndVariables</maml:name>
+        <maml:description>
+          <maml:para>Define if sensitive APITCG variables should be removed as well</maml:para>
+          <maml:para>By default the variables are not removed</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="APITCGConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>APITCGConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the APITCG configuration folder</maml:para>
+          <maml:para>By default the configuration folder is located at:
+    $env:USERPROFILE\Celerium.APITCG</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-APITCGModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Checks to see if the default configuration folder exists and removes it if it does</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the APITCG configuration folder is:
+    $env:USERPROFILE\Celerium.APITCG</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-APITCGModuleSettings -APITCGConfigPath C:\Celerium.APITCG -AndVariables
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Checks to see if the defined configuration folder exists and removes it if it does
+If sensitive APITCG variables exist then they are removed as well</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the APITCG configuration folder in this example is:
+    C:\Celerium.APITCG</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGModuleSettings.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Remove-APITCGModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Test-APITCGAPIKey</command:name>
+      <maml:description>
+        <maml:para>Test the APITCG API key</maml:para>
+      </maml:description>
+      <command:verb>Test</command:verb>
+      <command:noun>APITCGAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Test-APITCGAPIKey cmdlet tests the base URI &amp; API key that
+are defined by the Add-APITCGBaseURI &amp; Add-APITCGAPIKey cmdlets
+
+Helpful when needing to validate general functionality or when using
+deployment tools
+
+The test makes a single GET request to the /api/tcgs?limit=1 endpoint.
+A successful
+request counts as 1 request against the monthly request quota of the API key (Free plan = 1,000
+requests per month), failed requests do not count
+
+A 200 status code means the base URI &amp; API key are valid.
+A 401 status code means
+the API key was not accepted.
+The rate limit of the response is part of the result</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Test-APITCGAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BaseUri</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BaseUri</maml:name>
+        <maml:description>
+          <maml:para>Define the base URI for the APITCG API connection</maml:para>
+          <maml:para>By default the value used is the one defined by the
+Add-APITCGBaseURI function</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Test-APITCGAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Tests the base URI &amp; API key that are defined by the
+Add-APITCGBaseURI &amp; Add-APITCGAPIKey cmdlets</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Test-APITCGAPIKey -BaseUri https://apitcg.gateway.example.org
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Tests the defined base URI &amp; the API key that was defined by
+the Add-APITCGAPIKey cmdlet</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The full test uri in this example is:
+    https://apitcg.gateway.example.org/api/tcgs?limit=1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Test-APITCGAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>https://celerium.github.io/Celerium.APITCG/site/Internal/Test-APITCGAPIKey.html</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.APITCG/site/Internal/Test-APITCGAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>

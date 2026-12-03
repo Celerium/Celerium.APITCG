@@ -1,0 +1,109 @@
+name: Release
+
+# Publishes the module to the PowerShell Gallery & creates the matching GitHub release in one step
+#
+#   - Push a version tag such as v1.0.0 (it must match the ModuleVersion of the manifest)
+#   - Or run the workflow manually: with dry_run (the default) nothing is published & no release is created
+#
+# The jobs: CI (the full test matrix) -> publish (build, publish, & create the release) -> changelog
+#
+# build/Publish-CeleriumModule.ps1 does both the PowerShell Gallery publish & the GitHub release, it checks
+# that both are possible before it publishes anything. There is no way to publish without a release or to
+# create a release without a publish. If a run fails between the two, run it again: when the version is
+# already on the PowerShell Gallery only the missing release is created
+#
+# Required repository secret: PSGALLERY_API_KEY (a PowerShell Gallery API key that can publish the module)
+# The GitHub release uses the built-in GITHUB_TOKEN
+
+on:
+  push:
+    tags: [ "v*.*.*" ]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (checks everything, but nothing is published & no release is created)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  publish:
+    name: Publish & release
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Verify the version
+        id: version
+        run: |
+          $Manifest   = Import-PowerShellDataFile -Path ./Celerium.APITCG/Celerium.APITCG.psd1
+          $Version    = $Manifest.ModuleVersion
+          $Prerelease = $Manifest.PrivateData.PSData.Prerelease
+          $Tag        = if ($Prerelease) { "v$Version-$Prerelease" } else { "v$Version" }
+
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $Tag) {
+            throw "The tag [ $env:GITHUB_REF_NAME ] does not match the manifest version [ $Tag ]"
+          }
+          if ($env:GITHUB_REF_TYPE -ne 'tag' -and $env:DRY_RUN -ne 'true' -and $env:GITHUB_REF -ne 'refs/heads/main') {
+            throw "A release is only created from a version tag or from the main branch, not from [ $env:GITHUB_REF ]"
+          }
+
+          Add-Content -Path $env:GITHUB_ENV -Value "MODULE_VERSION=$Version"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "tag=$Tag"
+          Write-Output "Module version [ $Version ], release tag [ $Tag ], dry run [ $env:DRY_RUN ]"
+
+      - name: Install the prerequisites
+        run: ./build/Install-Prerequisites.ps1
+
+      - name: Build the module
+        run: ./build/Invoke-ModuleBuild.ps1 -Version $env:MODULE_VERSION
+
+      - name: Publish to the PowerShell Gallery & create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
+        run: |
+          if (-not $env:PSGALLERY_API_KEY) {
+            if ($env:DRY_RUN -eq 'true') { Write-Warning 'The PSGALLERY_API_KEY secret is not set, it is required to publish' }
+            else { throw 'The PSGALLERY_API_KEY secret is not set' }
+          }
+
+          # -WhatIf runs every pre-flight check (manifest, zip, PowerShell Gallery, GitHub) without publishing or releasing
+          $Parameters = @{ Version = $env:MODULE_VERSION; WhatIf = ($env:DRY_RUN -eq 'true') }
+          ./build/Publish-CeleriumModule.ps1 @Parameters -Verbose
+
+  changelog:
+    name: Changelog
+    needs: publish
+    if: ${{ github.event_name == 'push' || !inputs.dry_run }}
+    uses: ./.github/workflows/changelog.yml
+    with:
+      tag: ${{ needs.publish.outputs.tag }}
+    permissions:
+      contents: write

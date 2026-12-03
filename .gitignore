@@ -1,0 +1,28 @@
+# Built module (build\Invoke-ModuleBuild.ps1 output: build\Celerium.APITCG\<version>)
+build/Celerium.APITCG/
+
+# Files moved aside by the build scripts (git history keeps the originals)
+build/Archive/
+
+# Pester test results
+build/*_Results.xml
+TestResults.xml
+coverage.xml
+
+# Local secrets & configuration, the APITCG API key must never be committed
+.env
+.env.*
+*.secret
+*.local.psd1
+config.psd1
+
+# Release archives created while publishing
+*.zip
+
+# Editor & OS files
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

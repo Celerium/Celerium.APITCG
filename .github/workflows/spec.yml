@@ -1,0 +1,101 @@
+name: OpenAPI spec
+
+# Compares docs/apitcg.json (the spec the public functions are generated from) with the online spec
+# https://docs.apitcg.com/openapi.json every week
+#
+# The workflow fails when they are different & lists the differences in the job summary. To adopt the
+# new spec run build/Get-APITCGSpec.ps1, review the changes, run build/New-PublicFunctions.ps1, & commit
+# (the online spec is also attached to the run as an artifact)
+#
+# The spec is public, no secrets are used
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spec-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  compare:
+    name: Compare the local spec with the online spec
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Compare the specs
+        run: |
+          $Result  = $null
+          $Failure = $null
+
+          # The result is returned before -FailOnDifference throws, so it can be used in the summary
+          try { & ./build/Compare-APITCGSpec.ps1 -FailOnDifference | ForEach-Object { $Result = $_ } }
+          catch { $Failure = $_ }
+
+          $Summary = [System.Collections.Generic.List[string]]::new()
+          $Summary.Add('## OpenAPI spec comparison')
+          $Summary.Add('')
+
+          if (-not $Result) {
+            $Summary.Add("The specs could not be compared: $($Failure.Exception.Message)")
+          }
+          elseif ($Result.Identical) {
+            $Summary.Add("The local spec ``docs/apitcg.json`` is identical to the online spec (version $($Result.OnlineVersion)).")
+          }
+          else {
+            $Summary.Add("The local spec ``docs/apitcg.json`` (version $($Result.LocalVersion)) is **different** from the online spec ``$($Result.Source)`` (version $($Result.OnlineVersion)).")
+            $Summary.Add('')
+
+            $Sections = [ordered]@{
+              'Endpoints added'     = @($Result.AddedEndpoints)
+              'Endpoints removed'   = @($Result.RemovedEndpoints)
+              'Endpoints changed'   = @($Result.ChangedEndpoints | ForEach-Object { "$($_.Endpoint) ($($_.Changes -join ', '))" })
+              'Components added'    = @($Result.AddedSchemas)
+              'Components removed'  = @($Result.RemovedSchemas)
+              'Components changed'  = @($Result.ChangedSchemas)
+              'Metadata changed'    = @($Result.ChangedMetadata)
+            }
+
+            foreach ($Name in $Sections.Keys) {
+              if ($Sections[$Name].Count) {
+                $Summary.Add("### $Name ($($Sections[$Name].Count))")
+                $Summary.Add('')
+                foreach ($Item in $Sections[$Name]) { $Summary.Add("- ``$Item``") }
+                $Summary.Add('')
+              }
+            }
+
+            $Summary.Add('### Update')
+            $Summary.Add('')
+            $Summary.Add('1. Run `./build/Get-APITCGSpec.ps1` (the previous spec is archived in `build/Archive`)')
+            $Summary.Add('2. Run `./build/New-PublicFunctions.ps1` & review the generated changes')
+            $Summary.Add('3. Run the tests & commit the updated spec & functions')
+
+            # The online spec is saved so it can be downloaded from the run
+            ./build/Get-APITCGSpec.ps1 -Path ./online-spec/apitcg.json | Out-Null
+          }
+
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value ($Summary -join "`n")
+
+          if (-not $Result)             { throw "The specs could not be compared: $($Failure.Exception.Message)" }
+          if (-not $Result.Identical)   { throw 'The local spec is different from the online spec, see the job summary' }
+
+      - name: Upload the online spec
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: online-spec
+          path: online-spec/apitcg.json
+          if-no-files-found: ignore

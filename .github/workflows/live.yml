@@ -1,0 +1,93 @@
+name: Live API tests
+
+# Runs the read-only Live Pester tests against the real APITCG API on Windows PowerShell 5.1 &
+# PowerShell 7+ on Windows, Linux, & macOS
+#
+# The tests need the APITCG_API_KEY repository secret. Without it the tests are skipped with a notice
+#
+# The API key has a monthly request quota (the free plan has 1,000 requests per month) so these tests are
+# not part of CI. Every leg makes at most 8 requests, a full run is at most 32 requests
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 6 * * 1'
+
+permissions:
+  contents: read
+
+# One run at a time, a run is never cancelled halfway
+concurrency:
+  group: live-api-tests
+  cancel-in-progress: false
+
+jobs:
+
+  check-secret:
+    name: Check for the API key
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has_key: ${{ steps.check.outputs.has_key }}
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Check that the APITCG_API_KEY secret is set
+        id: check
+        env:
+          APITCG_API_KEY: ${{ secrets.APITCG_API_KEY }}
+        run: |
+          if ($env:APITCG_API_KEY) {
+            Add-Content -Path $env:GITHUB_OUTPUT -Value 'has_key=true'
+          }
+          else {
+            Add-Content -Path $env:GITHUB_OUTPUT -Value 'has_key=false'
+            Write-Output '::notice title=Live tests skipped::The APITCG_API_KEY repository secret is not set, the live API tests were skipped'
+          }
+
+  live:
+    name: ${{ matrix.name }}
+    needs: check-secret
+    if: ${{ needs.check-secret.outputs.has_key == 'true' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 'Windows PowerShell 5.1', os: windows-latest, shell: powershell,  id: windows-ps51 }
+          - { name: 'Windows PowerShell 7+',  os: windows-latest, shell: pwsh,        id: windows-pwsh }
+          - { name: 'Linux PowerShell 7+',    os: ubuntu-latest,  shell: pwsh,        id: linux-pwsh }
+          - { name: 'macOS PowerShell 7+',    os: macos-latest,   shell: pwsh,        id: macos-pwsh }
+
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Get the module version
+        run: |
+          $Version = (Import-PowerShellDataFile -Path ./Celerium.APITCG/Celerium.APITCG.psd1).ModuleVersion
+          Add-Content -Path $env:GITHUB_ENV -Value "MODULE_VERSION=$Version"
+
+      - name: Install the prerequisites
+        run: ./build/Install-Prerequisites.ps1
+
+      - name: Run the live tests
+        env:
+          APITCG_API_KEY: ${{ secrets.APITCG_API_KEY }}
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget notBuilt -IncludeTag Live -ExcludeTag Online
+
+      - name: Upload the test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-test-results-${{ matrix.id }}
+          path: build/*_Results.xml
+          if-no-files-found: warn

@@ -1,0 +1,136 @@
+name: CI
+
+# Builds the module, then runs the Pester tests against both the source & the built module on
+#   - Windows PowerShell 5.1
+#   - PowerShell 7+ on Windows, Linux, & macOS
+#
+# Also verifies that the generated public functions & docs/endpoints.csv are up to date with docs/apitcg.json
+#
+# release.yml calls this workflow (workflow_call) so a version is only published when it passes
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A newer commit of a pull request replaces the run of the older commit, runs on main & runs that
+# were called by another workflow are never cancelled
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+
+  generated-code:
+    name: Generated code is up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Regenerate the public functions from the OpenAPI spec
+        run: ./build/New-PublicFunctions.ps1
+
+      - name: Fail when the generated files differ from the committed files
+        run: |
+          $Paths = 'Celerium.APITCG', 'docs/endpoints.csv'
+
+          # Intent-to-add makes new generated files part of the diff
+          git add --intent-to-add --all -- $Paths
+          git status --short -- $Paths
+          git --no-pager diff --stat -- $Paths
+          git diff --quiet -- $Paths
+          if ($LASTEXITCODE -ne 0) {
+            git --no-pager diff -- $Paths | Select-Object -First 200
+            throw 'The generated files are out of date, run ./build/New-PublicFunctions.ps1 and commit the changes'
+          }
+
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 'Windows PowerShell 5.1', os: windows-latest, shell: powershell,  id: windows-ps51 }
+          - { name: 'Windows PowerShell 7+',  os: windows-latest, shell: pwsh,        id: windows-pwsh }
+          - { name: 'Linux PowerShell 7+',    os: ubuntu-latest,  shell: pwsh,        id: linux-pwsh }
+          - { name: 'macOS PowerShell 7+',    os: macos-latest,   shell: pwsh,        id: macos-pwsh }
+
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Show the PowerShell version
+        run: $PSVersionTable | Out-String
+
+      - name: Get the module version
+        run: |
+          $Version = (Import-PowerShellDataFile -Path ./Celerium.APITCG/Celerium.APITCG.psd1).ModuleVersion
+          Add-Content -Path $env:GITHUB_ENV -Value "MODULE_VERSION=$Version"
+
+      - name: Install the prerequisites
+        run: ./build/Install-Prerequisites.ps1
+
+      - name: Test the source module
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget notBuilt
+
+      - name: Build the module
+        run: ./build/Invoke-ModuleBuild.ps1 -Version $env:MODULE_VERSION
+
+      - name: Test the built module
+        run: ./build/Invoke-PesterTests.ps1 -Version $env:MODULE_VERSION -BuildTarget built
+
+      - name: Upload the test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.id }}
+          path: build/*_Results.xml
+          if-no-files-found: warn
+
+      - name: Upload the built module
+        if: matrix.id == 'linux-pwsh'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Celerium.APITCG-${{ env.MODULE_VERSION }}
+          path: build/Celerium.APITCG/${{ env.MODULE_VERSION }}
+          if-no-files-found: error
+
+  # One status to require in the branch protection rules instead of every matrix leg
+  ci:
+    name: CI result
+    needs: [ generated-code, test ]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check the results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then
+              echo "::error::At least one CI job did not succeed"
+              exit 1
+            fi
+          done
