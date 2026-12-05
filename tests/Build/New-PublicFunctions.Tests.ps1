@@ -186,12 +186,17 @@ BeforeAll {
     }
 
     function Invoke-Generator {
-        param ([string]$Root, [switch]$WhatIf)
+        param ([string]$Root, [string]$JsonSpec, [switch]$WhatIf)
 
-        $Arguments = @('-NoProfile', '-File', $Generator, '-RootPath', $Root, '-JsonSpec', (Join-Path -Path (Join-Path -Path $Root -ChildPath 'docs') -ChildPath 'fixture.json'))
+        if (-not $JsonSpec) { $JsonSpec = Join-Path -Path (Join-Path -Path $Root -ChildPath 'docs') -ChildPath 'fixture.json' }
+        $Arguments = @('-NoProfile', '-File', $Generator, '-RootPath', $Root, '-JsonSpec', $JsonSpec)
         if ($WhatIf) { $Arguments += '-WhatIf' }
 
-        $Output = & $Pwsh @Arguments 2>&1 | ForEach-Object { "$_" }
+        # Windows PowerShell 5.1 turns each stderr line of a native command into an error record, with the 'Stop' preference
+        # that GitHub Actions sets the first line throws, so the preference is 'Continue' here & stderr is read as text
+        # PowerShell 7 writes its errors with ANSI escape codes, they are removed because the NUnit report cannot hold them
+        $ErrorActionPreference = 'Continue'
+        $Output = & $Pwsh @Arguments 2>&1 | ForEach-Object { "$_" -replace '\x1B\[[0-9;?]*[ -/]*[@-~]', '' }
         [PSCustomObject]@{ ExitCode = $LASTEXITCODE; Output = ($Output -join "`n") }
     }
 
@@ -478,9 +483,9 @@ Describe "Testing the public function generator with [ $PesterTestName ]" -Tag @
 
         It "Fails when the spec does not exist" {
             $Root = New-GeneratorRoot -Name 'nospec'
-            $Output = & $Pwsh -NoProfile -File $Generator -RootPath $Root -JsonSpec (Join-Path -Path $Root -ChildPath 'missing.json') 2>&1 | ForEach-Object { "$_" }
-            $LASTEXITCODE | Should -Not -Be 0
-            ($Output -join "`n") | Should -Match 'was not found'
+            $Run = Invoke-Generator -Root $Root -JsonSpec (Join-Path -Path $Root -ChildPath 'missing.json')
+            $Run.ExitCode | Should -Not -Be 0
+            $Run.Output | Should -Match 'was not found'
         }
 
     }

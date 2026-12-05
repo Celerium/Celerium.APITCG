@@ -20,3 +20,7 @@ First release of Celerium.APITCG, a PowerShell wrapper for the [APITCG](https://
 - GitHub workflows for CI (Windows PowerShell 5.1, Windows, Linux, & macOS PowerShell 7+), live tests, spec drift checks, documentation, & releases that publish to the PowerShell Gallery and create the GitHub release
 
 <!-- releases -->
+
+## [v1.0.0](https://github.com/Celerium/Celerium.APITCG/releases/tag/v1.0.0) - 2026-12-04
+
+**Full Changelog**: https://github.com/Celerium/Celerium.APITCG/commits/v1.0.0
