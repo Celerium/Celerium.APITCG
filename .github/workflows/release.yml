@@ -9,6 +9,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (build and validate, but do not publish or create a release)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -70,7 +75,21 @@ jobs:
       - name: Create the release archive
         run: Compress-Archive -Path "./build/Celerium.APITCG/$env:MODULE_VERSION/*" -DestinationPath "./Celerium.APITCG-$env:MODULE_VERSION.zip"
 
+      - name: Validate the release package (dry run)
+        if: inputs.dry_run
+        run: |
+          $ModulePath = "./build/Celerium.APITCG/$env:MODULE_VERSION"
+          $Manifest = Test-ModuleManifest -Path "$ModulePath/Celerium.APITCG.psd1" -ErrorAction Stop
+          if ($Manifest.Version -ne [version]$env:MODULE_VERSION) {
+            throw "The built manifest version [ $($Manifest.Version) ] does not match [ $env:MODULE_VERSION ]"
+          }
+          if (-not (Test-Path -Path "./Celerium.APITCG-$env:MODULE_VERSION.zip" -PathType Leaf)) {
+            throw 'The release archive was not created'
+          }
+          Write-Output 'Dry run complete; publishing and GitHub release creation were skipped.'
+
       - name: Publish to the PowerShell Gallery
+        if: ${{ !inputs.dry_run }}
         env:
           PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
         run: |
@@ -101,6 +120,7 @@ jobs:
           }
 
       - name: Create the GitHub release
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
@@ -113,7 +133,7 @@ jobs:
   changelog:
     name: Changelog
     needs: publish
-    if: ${{ success() }}
+    if: ${{ success() && !inputs.dry_run }}
     uses: ./.github/workflows/changelog.yml
     with:
       tag: ${{ needs.publish.outputs.tag }}
