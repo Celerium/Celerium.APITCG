@@ -361,17 +361,6 @@ The CI test matrix:
 |Linux PowerShell 7+      |`ubuntu-latest`  |`pwsh`        |
 |macOS PowerShell 7+      |`macos-latest`   |`pwsh`        |
 
-### Repository secrets
-
-|Secret              |Required |Used by                                                                  |
-|--------------------|---------|-------------------------------------------------------------------------|
-|`PSGALLERY_API_KEY` |Yes, to publish |`release.yml`, a PowerShell Gallery API key that can publish the module |
-|`APITCG_API_KEY`    |Optional |`live.yml`, an APITCG API key for the `Live` tests, they are skipped without it. Each run uses at most 32 requests of its monthly quota |
-
-The GitHub release and the changelog commit use the built-in `GITHUB_TOKEN`.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
 ---
 
 ## Contributing
