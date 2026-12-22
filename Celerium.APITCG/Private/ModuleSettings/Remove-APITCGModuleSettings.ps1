@@ -61,14 +61,20 @@ function Remove-APITCGModuleSettings {
 
         if(Test-Path $APITCGConfigPath)  {
 
-            Remove-Item -Path $APITCGConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($APITCGConfigPath, 'Remove the Celerium.APITCG configuration folder')) {
 
-            If ($AndVariables) {
-                Remove-APITCGAPIKey
-                Remove-APITCGBaseURI
-            }
+                try {
+                    Remove-Item -Path $APITCGConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.APITCG configuration folder could not be removed from [ $APITCGConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if ($WhatIfPreference -eq $false) {
+                if ($AndVariables) {
+                    Remove-APITCGAPIKey
+                    Remove-APITCGBaseURI
+                }
 
                 if (!(Test-Path $APITCGConfigPath)) {
                     Write-Output "The Celerium.APITCG configuration folder has been removed successfully from [ $APITCGConfigPath ]"

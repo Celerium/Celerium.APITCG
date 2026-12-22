@@ -307,7 +307,7 @@ Installs the latest stable ModuleBuilder, Pester, PSScriptAnalyzer, & Microsoft.
 |--------------------------------------|--------------------------------------------------------------------------------------------------|
 |`build/Invoke-ModuleBuild.ps1`        |Builds the module with ModuleBuilder into `build/Celerium.APITCG/<Version>`                       |
 |`build/Invoke-PesterTests.ps1`        |Runs the Pester tests against the source (`-BuildTarget notBuilt`) or built (`-BuildTarget built`) module |
-|`build/New-PublicFunctions.ps1`       |Generates the public functions, the manifest lists, & `docs/endpoints.csv` from `docs/apitcg.json`  |
+|`build/New-Command.ps1`       |Generates the public functions, the manifest lists, & `docs/endpoints.csv` from `docs/apitcg.json`  |
 |`build/Get-APITCGSpec.ps1`            |Downloads the latest spec from `https://docs.apitcg.com/openapi.json` to `docs/apitcg.json`        |
 |`build/Compare-APITCGSpec.ps1`        |Compares the local spec with the online spec                                                      |
 |`build/Invoke-HelpContent.ps1`        |Generates the documentation in `docs` (function pages, module page, external help)                |
@@ -322,13 +322,13 @@ Installs the latest stable ModuleBuilder, Pester, PSScriptAnalyzer, & Microsoft.
 # Follow the spec of the API
 ./build/Get-APITCGSpec.ps1
 ./build/Compare-APITCGSpec.ps1
-./build/New-PublicFunctions.ps1
+./build/New-Command.ps1
 
 # Update the documentation
 ./build/Invoke-HelpContent.ps1
 ```
 
-- The public functions in `Celerium.APITCG/Public` are generated, change the spec or the generator and run `build/New-PublicFunctions.ps1` instead of editing them. Files that are no longer needed are moved to `build/Archive` and never deleted
+- The public functions in `Celerium.APITCG/Public` are generated, change the spec or the generator and run `build/New-Command.ps1` instead of editing them. Files that are no longer needed are moved to `build/Archive` and never deleted
 - The tests do not call the API. The `Live` tests (`-IncludeTag Live`) make at most 8 requests with the key in `APITCG_API_KEY`, and the `Online` tests need the published documentation
 - The tests must pass on Windows PowerShell 5.1 and PowerShell 7+
 
@@ -344,13 +344,13 @@ A version is never published without a GitHub release. When a run fails after th
 
 |Workflow                                          |When                                  |What                                                                 |
 |--------------------------------------------------|--------------------------------------|---------------------------------------------------------------------|
-|[ci.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/ci.yml)                |Push & pull request to `main`, called by `release.yml` |Checks that the generated code is up to date, then tests the source & built module on the matrix below |
-|[release.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/release.yml)      |Tag `v*.*.*`, manual                  |CI, then publish to the PowerShell Gallery, create the GitHub release, & update the changelog |
+|[ci.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/ci.yml)                |Every push & pull request, called by `release.yml` |Checks that the generated code is up to date, then tests the source & built module on the matrix below |
+|[release.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/release.yml)      |Push to `main` (dry run), tag `v*`, manual |CI, then publish to the PowerShell Gallery & create the GitHub release |
 |[live.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/live.yml)            |Weekly, manual                        |The read-only `Live` tests against the real API (skipped without `APITCG_API_KEY`) |
-|[spec.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/spec.yml)            |Weekly, manual                        |Fails when `docs/apitcg.json` differs from the online spec           |
+|[api-spec.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/api-spec.yml)    |Weekly, manual                        |Fails when `docs/apitcg.json` differs from the online spec           |
 |[docs.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/docs.yml)            |Push to `main`, manual                |Regenerates the documentation in `docs`                              |
-|[powershell.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/powershell.yml)|Push & pull request to `main`, weekly |PSScriptAnalyzer results in the code scanning tab                    |
-|[changelog.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/changelog.yml)  |Release published, called by `release.yml` |Adds the release notes to `CHANGELOG.md`                         |
+|[powershell.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/powershell.yml)|Every push & pull request, weekly     |PSScriptAnalyzer results in the code scanning tab                    |
+|[changelog.yml](https://github.com/Celerium/Celerium.APITCG/blob/main/.github/workflows/changelog.yml)  |After `Release` completes successfully, manual |Adds the release notes to `CHANGELOG.md`                     |
 
 The CI test matrix:
 

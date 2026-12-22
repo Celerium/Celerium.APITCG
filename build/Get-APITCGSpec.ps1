@@ -18,7 +18,7 @@
 .DESCRIPTION
     The Get-APITCGSpec.ps1 script downloads the public OpenAPI spec of the APITCG REST API
     (https://docs.apitcg.com/openapi.json) and saves it as docs\apitcg.json, which is the spec
-    New-PublicFunctions.ps1 generates the public functions from & Invoke-ModuleBuild.ps1 copies into
+    New-Command.ps1 generates the public functions from & Invoke-ModuleBuild.ps1 copies into
     the built module
 
     The spec is public, no API key is needed to download it. The spec is saved exactly as it is
@@ -29,7 +29,7 @@
     existing file is the same (line endings & trailing whitespace are ignored) nothing is changed
 
     After a download that replaced the spec, run Compare-APITCGSpec.ps1 to review the differences &
-    New-PublicFunctions.ps1 to regenerate the functions
+    New-Command.ps1 to regenerate the functions
 
     The script works on Windows PowerShell 5.1, PowerShell 7+, Linux, & macOS
 

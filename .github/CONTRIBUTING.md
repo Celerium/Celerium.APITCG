@@ -22,7 +22,7 @@
 
 ## **Working on the module**
 
-* The public functions in `Celerium.APITCG/Public` are generated from the OpenAPI spec (`docs/apitcg.json`) by `build/New-PublicFunctions.ps1`. Do not edit them by hand, change the spec or the generator and run the script again. `docs/endpoints.csv` is updated by the same script and the CI fails when the generated files are out of date.
+* The public functions in `Celerium.APITCG/Public` are generated from the OpenAPI spec (`docs/apitcg.json`) by `build/New-Command.ps1`. Do not edit them by hand, change the spec or the generator and run the script again. `docs/endpoints.csv` is updated by the same script and the CI fails when the generated files are out of date.
 
 * Use `build/Get-APITCGSpec.ps1` to download the latest spec from <https://docs.apitcg.com/openapi.json> and `build/Compare-APITCGSpec.ps1` to see what changed.
 

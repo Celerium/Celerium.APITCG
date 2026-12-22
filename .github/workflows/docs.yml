@@ -8,15 +8,9 @@ name: Documentation
 # does not start other workflows)
 
 on:
-  workflow_dispatch:
   push:
     branches: [ "main" ]
-    paths:
-      - 'Celerium.APITCG/**'
-      - 'build/Update-HelpContent.ps1'
-      - 'build/Invoke-HelpContent.ps1'
-      - 'docs/endpoints.csv'
-      - 'README.md'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -46,6 +40,7 @@ jobs:
         run: ./build/Invoke-HelpContent.ps1
 
       - name: Commit the documentation changes
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

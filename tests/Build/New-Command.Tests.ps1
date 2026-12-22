@@ -2,11 +2,11 @@
 .NOTES
     Copyright 1990-2027 Celerium
 
-    NAME: New-PublicFunctions.Tests.ps1
+    NAME: New-Command.Tests.ps1
     Type: PowerShell
 
 .SYNOPSIS
-    Pester tests for the build\New-PublicFunctions.ps1 script
+    Pester tests for the build\New-Command.ps1 script
 
 .DESCRIPTION
     Pester tests that run the public function generator against a fixture OpenAPI spec that has
@@ -70,7 +70,7 @@ BeforeAll {
     . (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1')
 
     $RootPath       = Get-TestRootPath
-    $Generator      = Join-Path -Path (Join-Path -Path $RootPath -ChildPath 'build') -ChildPath 'New-PublicFunctions.ps1'
+    $Generator      = Join-Path -Path (Join-Path -Path $RootPath -ChildPath 'build') -ChildPath 'New-Command.ps1'
     $SourceModule   = Join-Path -Path $RootPath -ChildPath $ModuleName
 
     $Pwsh = if ($PSVersionTable.PSVersion.Major -ge 7) { (Get-Process -Id $PID).Path } else { (Get-Command -Name pwsh -ErrorAction SilentlyContinue | Select-Object -First 1).Source }
@@ -233,7 +233,7 @@ AfterAll {
 
 Describe "Testing the public function generator with [ $PesterTestName ]" -Tag @('build', 'generator') -Skip:(-not $PwshAvailable) {
 
-    Context "[ New-PublicFunctions.ps1 ] script" {
+    Context "[ New-Command.ps1 ] script" {
 
         It "Runs without an error" {
             $Run1.ExitCode | Should -Be 0 -Because $Run1.Output
@@ -285,7 +285,7 @@ Describe "Testing the public function generator with [ $PesterTestName ]" -Tag @
 
     }
 
-    Context "[ New-PublicFunctions.ps1 ] verb mapping" {
+    Context "[ New-Command.ps1 ] verb mapping" {
 
         It "Maps the method [ <Method> ] of every endpoint to the verb [ <Verb> ]" -ForEach @(
             @{ Method = 'GET';      Verb = 'Get' }
@@ -343,7 +343,7 @@ Describe "Testing the public function generator with [ $PesterTestName ]" -Tag @
 
     }
 
-    Context "[ New-PublicFunctions.ps1 ] generated parameters" {
+    Context "[ New-Command.ps1 ] generated parameters" {
 
         It "Generates the parameters from the spec" {
             $Content = Get-Content -Path (Join-Path -Path (Join-Path -Path $PublicPath -ChildPath 'Widgets') -ChildPath 'Get-APITCGWidgets.ps1') -Raw
@@ -411,7 +411,7 @@ Describe "Testing the public function generator with [ $PesterTestName ]" -Tag @
 
     }
 
-    Context "[ New-PublicFunctions.ps1 ] manifest & endpoints.csv" {
+    Context "[ New-Command.ps1 ] manifest & endpoints.csv" {
 
         It "Lists every file of the module in NestedModules" {
             $Manifest = Import-PowerShellDataFile -Path $GenManifest
@@ -454,7 +454,7 @@ Describe "Testing the public function generator with [ $PesterTestName ]" -Tag @
 
     }
 
-    Context "[ New-PublicFunctions.ps1 ] repeatable & safe" {
+    Context "[ New-Command.ps1 ] repeatable & safe" {
 
         It "Produces the same files when it runs twice" {
             $Run2.ExitCode | Should -Be 0 -Because $Run2.Output
@@ -490,7 +490,7 @@ Describe "Testing the public function generator with [ $PesterTestName ]" -Tag @
 
     }
 
-    Context "[ New-PublicFunctions.ps1 ] generated module" {
+    Context "[ New-Command.ps1 ] generated module" {
 
         BeforeAll {
 

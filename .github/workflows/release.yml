@@ -1,13 +1,20 @@
 name: Release
 
-# Publishes the module to the PowerShell Gallery & creates the matching GitHub release when run manually
+# Publishes the module to the PowerShell Gallery & creates the matching GitHub release
+#   - A push to main builds, tests, & does a dry run of the publishing
+#   - A version tag (v*) publishes, the tag must match the ModuleVersion of the manifest
+#   - A manual run publishes unless dry_run is set
 #
-# The jobs: CI (the full test matrix) -> publish (build, publish, & create the release) -> changelog
+# The jobs: CI (the full test matrix) -> publish (build, publish, & create the release)
+# The ChangeLog workflow runs after this workflow completes successfully
 #
 # Required repository secret: PSGALLERY_API_KEY (a PowerShell Gallery API key that can publish the module)
 # The GitHub release uses the built-in GITHUB_TOKEN
 
 on:
+  push:
+    branches: [ "main" ]
+    tags: [ 'v*' ]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -15,11 +22,17 @@ on:
         type: boolean
         default: true
 
+env:
+  # A push to main is a dry run (build, test, & validate the package), a version tag or a manual run publishes
+  # unless the dry_run input is set (inputs.dry_run is empty for push events)
+  DRY_RUN: ${{ (github.event_name == 'push' && github.ref_type == 'branch') || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+
 permissions:
   contents: read
 
 concurrency:
-  group: release
+  # Per ref, so a push to main (dry run) never cancels a pending tag (publish) run
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -76,7 +89,7 @@ jobs:
         run: Compress-Archive -Path "./build/Celerium.APITCG/$env:MODULE_VERSION/*" -DestinationPath "./Celerium.APITCG-$env:MODULE_VERSION.zip"
 
       - name: Validate the release package (dry run)
-        if: inputs.dry_run
+        if: env.DRY_RUN == 'true'
         run: |
           $ModulePath = "./build/Celerium.APITCG/$env:MODULE_VERSION"
           $Manifest = Test-ModuleManifest -Path "$ModulePath/Celerium.APITCG.psd1" -ErrorAction Stop
@@ -89,7 +102,7 @@ jobs:
           Write-Output 'Dry run complete; publishing and GitHub release creation were skipped.'
 
       - name: Publish to the PowerShell Gallery
-        if: ${{ !inputs.dry_run }}
+        if: env.DRY_RUN != 'true'
         env:
           PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
         run: |
@@ -120,7 +133,7 @@ jobs:
           }
 
       - name: Create the GitHub release
-        if: ${{ !inputs.dry_run }}
+        if: env.DRY_RUN != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
@@ -129,13 +142,3 @@ jobs:
           gh release view $Tag *> $null
           if ($LASTEXITCODE -eq 0) { Write-Output "The release [ $Tag ] already exists"; exit 0 }
           gh release create $Tag "./Celerium.APITCG-$env:MODULE_VERSION.zip" --target (git rev-parse HEAD) --title $Tag --generate-notes
-
-  changelog:
-    name: Changelog
-    needs: publish
-    if: ${{ success() && !inputs.dry_run }}
-    uses: ./.github/workflows/changelog.yml
-    with:
-      tag: ${{ needs.publish.outputs.tag }}
-    permissions:
-      contents: write

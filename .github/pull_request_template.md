@@ -37,4 +37,4 @@ If tests could not be run, explain why.
 - [ ] I updated documentation where it is needed
 - [ ] I added or updated tests where they are applicable
 - [ ] Relevant local tests pass with these changes
-- [ ] Generated files are up to date (`./build/New-PublicFunctions.ps1` for changes to `docs/apitcg.json`) and no API key or other secret is included
+- [ ] Generated files are up to date (`./build/New-Command.ps1` for changes to `docs/apitcg.json`) and no API key or other secret is included

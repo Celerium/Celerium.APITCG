@@ -1,10 +1,10 @@
-name: OpenAPI spec
+name: APISpec
 
 # Compares docs/apitcg.json (the spec the public functions are generated from) with the online spec
 # https://docs.apitcg.com/openapi.json every week
 #
 # The workflow fails when they are different & lists the differences in the job summary. To adopt the
-# new spec run build/Get-APITCGSpec.ps1, review the changes, run build/New-PublicFunctions.ps1, & commit
+# new spec run build/Get-APITCGSpec.ps1, review the changes, run build/New-Command.ps1, & commit
 # (the online spec is also attached to the run as an artifact)
 #
 # The spec is public, no secrets are used
@@ -80,7 +80,7 @@ jobs:
             $Summary.Add('### Update')
             $Summary.Add('')
             $Summary.Add('1. Run `./build/Get-APITCGSpec.ps1` (the previous spec is archived in `build/Archive`)')
-            $Summary.Add('2. Run `./build/New-PublicFunctions.ps1` & review the generated changes')
+            $Summary.Add('2. Run `./build/New-Command.ps1` & review the generated changes')
             $Summary.Add('3. Run the tests & commit the updated spec & functions')
 
             # The online spec is saved so it can be downloaded from the run
