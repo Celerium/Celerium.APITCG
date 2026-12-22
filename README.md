@@ -305,7 +305,7 @@ Installs the latest stable ModuleBuilder, Pester, PSScriptAnalyzer, & Microsoft.
 
 |Script                                |Description                                                                                       |
 |--------------------------------------|--------------------------------------------------------------------------------------------------|
-|`build/Invoke-ModuleBuild.ps1`        |Builds the module with ModuleBuilder into `build/Celerium.APITCG/<Version>`                       |
+|`build/Invoke-ModuleBuild.ps1`        |Builds the module with ModuleBuilder into `build/Celerium.APITCG/<Version>` (not committed)       |
 |`build/Invoke-PesterTests.ps1`        |Runs the Pester tests against the source (`-BuildTarget notBuilt`) or built (`-BuildTarget built`) module |
 |`build/New-Command.ps1`       |Generates the public functions, the manifest lists, & `docs/endpoints.csv` from `docs/apitcg.json`  |
 |`build/Get-APITCGSpec.ps1`            |Downloads the latest spec from `https://docs.apitcg.com/openapi.json` to `docs/apitcg.json`        |
