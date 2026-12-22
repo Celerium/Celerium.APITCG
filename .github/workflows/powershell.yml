@@ -11,9 +11,7 @@ name: PSScriptAnalyzer
 
 on:
   push:
-    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
   schedule:
     - cron: '21 8 * * 1'
   workflow_dispatch:
@@ -39,7 +37,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Run PSScriptAnalyzer
+      - name: Run PSScriptAnalyzer on the module
         # microsoft/psscriptanalyzer-action v1.1 (pinned to the commit of the tag)
         uses: microsoft/psscriptanalyzer-action@6b2948b1944407914a58661c49941824d149734f
         with:
@@ -51,8 +49,22 @@ jobs:
           includeRule: '"PSAvoidGlobalAliases", "PSAvoidUsingConvertToSecureStringWithPlainText"'
           output: results.sarif
 
-      # Upload the SARIF file generated in the previous step
-      - name: Upload SARIF results file
+      - name: Run PSScriptAnalyzer on the tests
+        uses: microsoft/psscriptanalyzer-action@6b2948b1944407914a58661c49941824d149734f
+        with:
+          path: ./tests
+          recurse: true
+          includeRule: '"PSAvoidGlobalAliases", "PSAvoidUsingConvertToSecureStringWithPlainText"'
+          output: tests-results.sarif
+
+      # Upload the SARIF files generated in the previous steps, the tests use their own category
+      - name: Upload the module SARIF results
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: results.sarif
+
+      - name: Upload the tests SARIF results
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: tests-results.sarif
+          category: tests

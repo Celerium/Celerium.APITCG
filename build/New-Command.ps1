@@ -2,7 +2,7 @@
 .NOTES
     Copyright 1990-2027 Celerium
 
-    NAME: New-PublicFunctions.ps1
+    NAME: New-Command.ps1
     Type: PowerShell
 
         AUTHOR:  David Schulte
@@ -15,7 +15,7 @@
     Generates the public functions from the APITCG OpenAPI spec
 
 .DESCRIPTION
-    The New-PublicFunctions.ps1 script reads the APITCG OpenAPI 3 json file (docs\apitcg.json)
+    The New-Command.ps1 script reads the APITCG OpenAPI 3 json file (docs\apitcg.json)
     and generates a public function for every endpoint in the spec
 
     - GET endpoints are generated as Get- functions
@@ -73,17 +73,17 @@
     Base uri of the GitHub pages site which is used for the help .LINK values
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1
+    .\New-Command.ps1
 
     Regenerates every public function, the module manifest entries, & the endpoints.csv file
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1 -WhatIf
+    .\New-Command.ps1 -WhatIf
 
     Shows what would be generated without writing any files
 
 .EXAMPLE
-    .\New-PublicFunctions.ps1 -RootPath $env:TEMP\ModuleCopy -JsonSpec .\fixture.json
+    .\New-Command.ps1 -RootPath $env:TEMP\ModuleCopy -JsonSpec .\fixture.json
 
     Generates the functions of a fixture spec in a copy of the module
 

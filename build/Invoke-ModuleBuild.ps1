@@ -112,13 +112,8 @@ try {
     $ManifestText = [System.IO.File]::ReadAllText($ModulePathBuilt) -replace 'NestedModules = @\(\)', '# NestedModules = @()'
     [System.IO.File]::WriteAllText($ModulePathBuilt, $ManifestText, [System.Text.UTF8Encoding]::new($true))
 
-    # The OpenAPI spec (docspitcg.json) the public functions are generated from is part of the built module
-    $SpecFile = Join-Path -Path (Join-Path -Path $RootPath -ChildPath 'docs') -ChildPath 'apitcg.json'
-
-    if (-not (Test-Path -Path $SpecFile -PathType Leaf)) { throw "The OpenAPI spec was not found at [ $SpecFile ], run build\Get-APITCGSpec.ps1" }
-
-    Copy-Item -Path $SpecFile -Destination (Split-Path -Path $ModulePathBuilt -Parent) -Force
-    Write-Verbose "Copied the OpenAPI spec [ apitcg.json ] to the built module"
+    # The API spec is not copied into the built module, the module does not read it at runtime
+    # The spec stays in the repository (docs folder) where the build & spec scripts use it
 
 }
 catch {
