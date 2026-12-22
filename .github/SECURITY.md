@@ -1,36 +1,35 @@
-# Responsible Security Disclosure README standard
+# Security Policy
 
-## Our security policy and Your responsibility
+The Celerium.APITCG maintainers take security seriously. Thank you for helping keep Celerium.APITCG & its users safe.
 
-- **POLICY**:
+## Supported versions
 
-*Our security policy is to avoid leaving the ecosystem worse than we found it. Meaning we are not planning to introduce vulnerabilities into the ecosystem.*
+Security fixes are released for the latest version of Celerium.APITCG that is published to the [PowerShell Gallery](https://www.powershellgallery.com/packages/Celerium.APITCG). Update to the latest version before you report a problem.
 
-The "Celerium.APITCG" team and community take all security bugs in "Celerium.APITCG" seriously. Thank you for improving the security of "Celerium.APITCG". We appreciate your efforts and responsible disclosure and will make every effort to acknowledge your contributions.
+## Report a vulnerability
 
-Report security bugs by emailing the lead maintainer at [issues@celerium.org](issues@celerium.org) and include the word "SECURITY" in the subject line..
+**Do not report security vulnerabilities in a public issue, discussion, or pull request.**
 
-The lead maintainer will acknowledge your email within a reasonable amount of time indicating the next steps in handling your report. After the initial reply to your report, the security team will endeavor to keep you informed of the progress towards a fix and full announcement, and may ask for additional information or guidance.
+Report them privately with either option:
 
-- "Celerium.APITCG" will confirm the problem and determine the affected versions.
-- "Celerium.APITCG" will audit code to find any potential similar problems.
-- "Celerium.APITCG" will prepare fixes for all releases still under maintenance. These fixes will be released as fast as possible.
+- [Report a vulnerability](https://github.com/Celerium/Celerium.APITCG/security/advisories/new) on GitHub (when private vulnerability reporting is enabled for the repository)
+- Email [issues@celerium.org](mailto:issues@celerium.org) with **SECURITY** & the module name in the subject
 
-Report security bugs in third-party modules to the person or team maintaining the module.
+Include as much of the following as you can:
 
-- **API KEYS**:
+- The affected version of Celerium.APITCG, the PowerShell version, & the operating system
+- A description of the vulnerability & its impact, such as who could use it & what they could do
+- The steps or a minimal script to reproduce it
+- Any suggested fix or mitigation
 
-*Never post your APITCG API key (the value of the `x-api-key` header) in an issue, pull request, or log.* If a key was exposed, regenerate it in the [APITCG Developer Platform](https://apitcg.com/platform/api-key), the old key stops working immediately. Problems with the APITCG service itself (the API, your account, or your plan) should be reported to [support@apitcg.com](mailto:support@apitcg.com).
+Never include real API keys, tokens, passwords, or customer data. Use made-up values in examples.
 
-- **SECURITY DISCLOSURE**:
+## What happens next
 
-*Your responsibility is to report vulnerabilities to us using the guidelines outlined below.*
+1. You receive an acknowledgement as soon as possible.
+2. The maintainers confirm the problem, determine the affected versions, & check the code for similar problems.
+3. A fix is released & the vulnerability is disclosed once users can update. You are credited unless you prefer to stay anonymous.
 
-Discuss how someone should disclose a vulnerability to "Celerium.APITCG", in tl;dr ( or ELI5 ) language. Then expand on this with "How To Disclose a vulnerability in detail". Please give detailed steps on how to disclose the vulnerability. Keep these OWASP guidelines in mind ( <https://www.owasp.org/index.php/Vulnerability_Disclosure_Cheat_Sheet> ) when creating your disclosure policy. Below are some recommendations for security disclosures:
+## Out of scope
 
-- "Celerium.APITCG" security contact { [issues@celerium.org](issues@celerium.org) }
-- Disclosure format: When disclosing vulnerabilities please
-  1. Your name and affiliation (if any).
-  2. include scope of vulnerability. Let us know who could use this exploit.
-  3. document steps to identify the vulnerability. It is important that we can reproduce your findings.
-  4. how to exploit vulnerability, give us an attack scenario.
+Vulnerabilities in a third-party service, API, or module that Celerium.APITCG uses should be reported to that vendor or maintainer.
