@@ -21,7 +21,7 @@ Converts the rate limit headers of a response into a rate limit object
 ### __AllParameterSets
 
 ```
-ConvertTo-APITCGRateLimit [[-Headers] <Object>]
+ConvertTo-APITCGRateLimit [[-Headers] <Object>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Sets the base URI for the APITCG API connection
 ### __AllParameterSets
 
 ```
-Add-APITCGBaseURI [[-BaseUri] <string>]
+Add-APITCGBaseURI [[-BaseUri] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

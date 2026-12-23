@@ -23,7 +23,7 @@ Makes an API request to the APITCG API
 ```
 Invoke-APITCGRequest [[-Method] <string>] [-ResourceURI] <string> [[-UriFilter] <hashtable>]
  [[-MultiValueParameter] <string[]>] [[-Headers] <hashtable>] [[-Data] <Object>] [-AllResults]
- [-CursorPaging] [-Raw] [-WhatIf] [-Confirm]
+ [-CursorPaging] [-Raw] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

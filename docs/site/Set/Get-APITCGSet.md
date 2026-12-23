@@ -22,12 +22,13 @@ List the sets of a TCG / Get a set by ID within a TCG
 
 ```
 Get-APITCGSet [-Tcg] <string> [-SortBy <string>] [-SortOrder <string>] [-Populate <string>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-APITCGSet [-Tcg] <string> [-Id] <string> [-Populate <string>] [-Raw]
+Get-APITCGSet [-Tcg] <string> [-Id] <string> [-Populate <string>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,6 +22,7 @@ Price history of a product
 
 ```
 Get-APITCGHistoryPrice [-ProductId] <long> [-From <datetime>] [-To <datetime>] [-Limit <int>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

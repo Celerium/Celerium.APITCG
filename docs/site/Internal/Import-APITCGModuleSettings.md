@@ -22,6 +22,7 @@ Imports the APITCG BaseURI, API key, & JSON configuration information to the cur
 
 ```
 Import-APITCGModuleSettings [[-APITCGConfigPath] <string>] [[-APITCGConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets the value of a header from the headers of a web response
 ### __AllParameterSets
 
 ```
-Get-APITCGResponseHeader [[-Headers] <Object>] [-Name] <string>
+Get-APITCGResponseHeader [[-Headers] <Object>] [-Name] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

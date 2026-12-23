@@ -24,13 +24,13 @@ List products (cards, sealed, accessories) / Get a product by ID
 Get-APITCGProduct [-Type <string>] [-Tcg <string>] [-Set <string>] [-Serie <string>]
  [-Name <string>] [-Code <string>] [-UpdatedSince <datetime>] [-AfterId <long>]
  [-NarutoStatus <string>] [-IncludeSuperseded] [-Populate <string[]>] [-Limit <int>] [-Page <int>]
- [-SortBy <string>] [-SortOrder <string>] [-AllResults] [-Raw]
+ [-SortBy <string>] [-SortOrder <string>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-APITCGProduct [-Id] <long> [-Populate <string[]>] [-Raw]
+Get-APITCGProduct [-Id] <long> [-Populate <string[]>] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

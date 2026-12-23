@@ -21,13 +21,13 @@ Sets the API key used to authenticate all API calls
 ### AsPlainText (Default)
 
 ```
-Add-APITCGAPIKey [[-ApiKey] <string>]
+Add-APITCGAPIKey [[-ApiKey] <string>] [<CommonParameters>]
 ```
 
 ### AsSecureString
 
 ```
-Add-APITCGAPIKey -ApiKeySecureString <securestring>
+Add-APITCGAPIKey -ApiKeySecureString <securestring> [<CommonParameters>]
 ```
 
 ## ALIASES

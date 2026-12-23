@@ -22,6 +22,7 @@ Exports the APITCG BaseURI, API key, & JSON configuration information to file
 
 ```
 Export-APITCGModuleSettings [[-APITCGConfigPath] <string>] [[-APITCGConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
