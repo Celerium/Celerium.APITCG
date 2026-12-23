@@ -21,7 +21,7 @@ Health check
 ### __AllParameterSets
 
 ```
-Get-APITCGHealth [-Raw]
+Get-APITCGHealth [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

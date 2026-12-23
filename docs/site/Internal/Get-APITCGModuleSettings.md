@@ -22,7 +22,7 @@ Gets the saved APITCG configuration settings
 
 ```
 Get-APITCGModuleSettings [[-APITCGConfigPath] <string>] [[-APITCGConfigFile] <string>]
- [-OpenConfigFile]
+ [-OpenConfigFile] [<CommonParameters>]
 ```
 
 ## ALIASES

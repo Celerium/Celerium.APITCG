@@ -21,7 +21,7 @@ Gets the last rate limit observed by the module
 ### Index (Default)
 
 ```
-Get-APITCGRateLimit
+Get-APITCGRateLimit [<CommonParameters>]
 ```
 
 ## ALIASES

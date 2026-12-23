@@ -21,7 +21,7 @@ Shows the APITCG base URI
 ### Index (Default)
 
 ```
-Get-APITCGBaseURI
+Get-APITCGBaseURI [<CommonParameters>]
 ```
 
 ## ALIASES

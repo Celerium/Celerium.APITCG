@@ -21,7 +21,7 @@ Gets the APITCG API key
 ### Index (Default)
 
 ```
-Get-APITCGAPIKey [-AsPlainText]
+Get-APITCGAPIKey [-AsPlainText] [<CommonParameters>]
 ```
 
 ## ALIASES

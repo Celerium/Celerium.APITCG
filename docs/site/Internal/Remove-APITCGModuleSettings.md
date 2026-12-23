@@ -22,6 +22,7 @@ Removes the stored APITCG configuration folder
 
 ```
 Remove-APITCGModuleSettings [[-APITCGConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Removes the APITCG base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-APITCGBaseURI [-WhatIf] [-Confirm]
+Remove-APITCGBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

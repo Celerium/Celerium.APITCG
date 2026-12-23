@@ -21,7 +21,7 @@ Test the APITCG API key
 ### Test (Default)
 
 ```
-Test-APITCGAPIKey [[-BaseUri] <string>]
+Test-APITCGAPIKey [[-BaseUri] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

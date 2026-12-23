@@ -21,7 +21,7 @@ Removes the API key from the global variables
 ### Destroy (Default)
 
 ```
-Remove-APITCGAPIKey [-WhatIf] [-Confirm]
+Remove-APITCGAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

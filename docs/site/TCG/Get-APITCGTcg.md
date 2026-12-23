@@ -21,13 +21,13 @@ List all TCGs / Get a TCG by ID
 ### Index (Default)
 
 ```
-Get-APITCGTcg [-Limit <int>] [-SortBy <string>] [-SortOrder <string>] [-Raw]
+Get-APITCGTcg [-Limit <int>] [-SortBy <string>] [-SortOrder <string>] [-Raw] [<CommonParameters>]
 ```
 
 ### ById
 
 ```
-Get-APITCGTcg [-Id] <string> [-Raw]
+Get-APITCGTcg [-Id] <string> [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES
