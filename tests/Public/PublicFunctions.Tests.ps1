@@ -426,7 +426,10 @@ Describe "Testing the [ $BuildTarget ] public functions of [ $ModuleName ] with 
         It "Pipes the products into the price history" {
             Mock Invoke-APITCGRequest -ModuleName $ModuleName -ParameterFilter { $ResourceURI -eq '/api/products' } { [PSCustomObject]@{ _id = 11; name = 'a' }; [PSCustomObject]@{ _id = 22; name = 'b' } }
 
-            Get-APITCGProduct -Tcg 'pokemon' -Name 'charizard' | Get-APITCGHistoryPrice -Limit 30 > $null
+            # Collected first, Pester 6.3+ calls the real command when a mock is called while its own body is still
+            # running, which is the case when the output of one mocked request is streamed into the next one
+            $Products = Get-APITCGProduct -Tcg 'pokemon' -Name 'charizard'
+            $Products | Get-APITCGHistoryPrice -Limit 30 > $null
 
             Should -Invoke Invoke-APITCGRequest -ModuleName $ModuleName -Times 1 -Exactly -ParameterFilter { $ResourceURI -eq '/api/history-prices/11' -and $UriFilter['limit'] -eq 30 }
             Should -Invoke Invoke-APITCGRequest -ModuleName $ModuleName -Times 1 -Exactly -ParameterFilter { $ResourceURI -eq '/api/history-prices/22' -and $UriFilter['limit'] -eq 30 }
